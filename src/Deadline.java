@@ -2,8 +2,8 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
 public class Deadline {
-    private String name; // The name of the deadline
-    private LocalDate due; // The due date
+    private String name;
+    private LocalDate due;
 
 
     public Deadline(String name, LocalDate due) {
@@ -16,7 +16,10 @@ public class Deadline {
      * This method calculates the day difference between two dates
      * In our case it is the due date and current date
      *
-     * @return the days left until deadline in long
+     *
+     * @return the days left until deadline in long; negative number means its overdue;
+     * zero means its due today
+     *
      */
     public long daysLeft() {
         return ChronoUnit.DAYS.between(LocalDate.now(), due);
