@@ -23,5 +23,12 @@ public class Main {
             IO.println(d.daysLeft());
         }
 
+        deadlines.remove(d2);
+
+        IO.println("-----------");
+        for (Deadline d: deadlines.getDeadlines()) {
+            IO.println(d.daysLeft());
+        }
+
     }
 }
