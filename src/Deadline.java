@@ -24,4 +24,13 @@ public class Deadline {
     public long daysLeft() {
         return ChronoUnit.DAYS.between(LocalDate.now(), due);
     }
+
+
+    public String getName() {
+        return name;
+    }
+
+    public LocalDate getDue() {
+        return due;
+    }
 }

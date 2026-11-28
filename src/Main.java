@@ -7,9 +7,21 @@ public class Main {
         Deadline d2 = new Deadline("overdue", LocalDate.of(2026, 11, 20));
         Deadline d3 = new Deadline("today", LocalDate.of(2026, 11, 28));
 
-        IO.println(d1.daysLeft());
-        IO.println(d2.daysLeft());
-        IO.println(d3.daysLeft());
+        DeadlineList deadlines = new DeadlineList();
+        deadlines.add(d1);
+        deadlines.add(d2);
+        deadlines.add(d3);
+
+
+        for (Deadline d: deadlines.getDeadlines()) {
+            IO.println(d.daysLeft());
+        }
+
+        deadlines.sort();
+
+        for (Deadline d: deadlines.getDeadlines()) {
+            IO.println(d.daysLeft());
+        }
 
     }
 }
