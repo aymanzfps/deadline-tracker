@@ -1,6 +1,6 @@
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.PrintWriter;
+import java.io.*;
+import java.time.DateTimeException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 
@@ -50,6 +50,30 @@ public class DeadlineList {
             return true;
         } catch (FileNotFoundException e) {
             System.out.println("Could not open file: " + e.getMessage()); // not using IO.println() so older Java versions can run
+            return false;
+        }
+    }
+
+    public boolean load() {
+        try (BufferedReader br = new BufferedReader(new FileReader(DEADLINES_FILE))) {
+            String line;
+            while((line = br.readLine()) != null) {
+                int lastComma = line.lastIndexOf(",");
+                if (lastComma == -1) {  // skips the line if there is no comma in the line
+                    continue;
+                }
+                String name = line.substring(0, lastComma).trim();
+                String due = line.substring(lastComma + 1).trim();
+
+                try {
+                    Deadline d = new Deadline(name, LocalDate.parse(due));
+                    deadlines.add(d);
+                } catch (DateTimeException e) {
+                    // skips the line if date is not in the correct format
+                }
+            }
+            return true;
+        } catch (IOException e) {
             return false;
         }
     }
