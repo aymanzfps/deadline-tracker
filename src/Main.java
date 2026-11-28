@@ -12,23 +12,7 @@ public class Main {
         deadlines.add(d2);
         deadlines.add(d3);
 
-
-        for (Deadline d: deadlines.getDeadlines()) {
-            IO.println(d.daysLeft());
-        }
-
         deadlines.sort();
-
-        for (Deadline d: deadlines.getDeadlines()) {
-            IO.println(d.daysLeft());
-        }
-
-        deadlines.remove(d2);
-
-        IO.println("-----------");
-        for (Deadline d: deadlines.getDeadlines()) {
-            IO.println(d.daysLeft());
-        }
-
+        deadlines.save();
     }
 }

@@ -1,8 +1,12 @@
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Comparator;
 
 public class DeadlineList {
     private ArrayList<Deadline> deadlines = new ArrayList<>();
+    private static final String DEADLINES_FILE = "data/deadlines.csv" ;
 
     public void add(Deadline d) {
         deadlines.add(d);
@@ -28,5 +32,25 @@ public class DeadlineList {
 
     public int size() {
         return deadlines.size();
+    }
+
+
+    /**
+     * Saves the deadlines array list into a csv file
+     *
+     * @return a boolean to indicate if saving has been successful or not
+     */
+    public boolean save() {
+        try (PrintWriter pw = new PrintWriter(new FileOutputStream(DEADLINES_FILE))) {
+            for (Deadline d : deadlines) {
+                pw.print(d.getName());
+                pw.print(",");
+                pw.println(d.getDue());
+            }
+            return true;
+        } catch (FileNotFoundException e) {
+            System.out.println("Could not open file: " + e.getMessage()); // not using IO.println() so older Java versions can run
+            return false;
+        }
     }
 }
