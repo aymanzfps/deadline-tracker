@@ -4,7 +4,7 @@ A simple Java desktop app that shows all of my important deadlines in one place,
 
 ## Project Goal
 
-I use a calendar app to keep track of my daily schedule, but it falls short when it comes to important deadlines: it doesn't show how many days are left or give me one table of everything that's due. Because of this, I've missed some Calc homework assignments and had to scramble to meet deadlines for important documents like my visa and ID paperwork.
+I use a calendar app to keep track of my daily schedule, but it falls short when it comes to important deadlines: it doesn't show how many days are left or give me one table of everything that's due. Because of this, I've missed some homework assignments and had to scramble to meet deadlines for important documents like my visa and ID paperwork.
 
 So this will be an app that runs locally on my laptop and supplements my calendar app. I add deadlines, and it shows them in a table sorted by urgency so nothing slips through the cracks.
 
