@@ -3,6 +3,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.time.DateTimeException;
 import java.time.LocalDate;
+import javax.swing.table.DefaultTableCellRenderer;
 
 public class DeadlineWindow {
     private JFrame frame = new JFrame("Deadline Tracker");
@@ -20,6 +21,31 @@ public class DeadlineWindow {
         String[] columns = {"Tasks", "Due Date", "Days Left"};
         model = new DefaultTableModel(columns, 0);
         table = new JTable(model);
+        table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                                                           boolean isSelected, boolean hasFocus, int row, int column) {
+                Component cell = super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column);
+
+                if (isSelected) {
+                    return cell;
+                }
+
+                int modelRow = table.convertRowIndexToModel(row);
+                long daysLeft = (long) table.getModel().getValueAt(modelRow, 2);
+
+                if (daysLeft < 7) {
+                    cell.setBackground(new Color(255, 200, 200));
+                } else if (daysLeft < 30) {
+                    cell.setBackground(new Color(255, 245, 180));
+                } else {
+                    cell.setBackground(new Color(200, 240, 200));
+                }
+
+                return cell;
+            }
+        });
         frame.add(new JScrollPane(table), BorderLayout.CENTER);
 
         nameField = new JTextField(10);
