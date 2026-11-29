@@ -10,30 +10,41 @@ public class DeadlineWindow {
     private DefaultTableModel model;
     private JTextField nameField;
     private JTextField dateField;
+    private JTable table;
 
     public DeadlineWindow(DeadlineList deadlineList) {
         this.deadlineList = deadlineList;
         frame.setSize(600, 400);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-
         String[] columns = {"Tasks", "Due Date", "Days Left"};
         model = new DefaultTableModel(columns, 0);
-        JTable table = new JTable(model);
-        frame.add(new JScrollPane(table));
+        table = new JTable(model);
+        frame.add(new JScrollPane(table), BorderLayout.CENTER);
 
         nameField = new JTextField(10);
         dateField = new JTextField(10);
-        JButton addButton = new JButton("Add Deadline");
+
         JPanel inputPanel = new JPanel();
         inputPanel.add(new JLabel("Name:"));
         inputPanel.add(nameField);
         inputPanel.add(new JLabel("Due (YYYY-MM-DD):"));
         inputPanel.add(dateField);
-        inputPanel.add(addButton);
-        frame.add(inputPanel, BorderLayout.SOUTH);
+
+        JButton addButton = new JButton("Add Deadline");
+        JButton deleteButton = new JButton("Delete");
+
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.add(addButton);
+        buttonPanel.add(deleteButton);
+
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.add(inputPanel, BorderLayout.CENTER);
+        bottomPanel.add(buttonPanel, BorderLayout.SOUTH);
+        frame.add(bottomPanel, BorderLayout.SOUTH);
 
         addButton.addActionListener(e -> addDeadline());
+        deleteButton.addActionListener(e -> deleteDeadline());
 
         refresh();
         frame.setVisible(true);
@@ -42,7 +53,7 @@ public class DeadlineWindow {
     public void refresh() {
         model.setRowCount(0);
         for (Deadline d : deadlineList.getDeadlines()) {
-            model.addRow(new Object[]{ d.getName(), d.getDue(), d.daysLeft()});
+            model.addRow(new Object[]{d.getName(), d.getDue(), d.daysLeft()});
         }
     }
 
@@ -52,28 +63,48 @@ public class DeadlineWindow {
         LocalDate date;
 
         if (name.isEmpty()) {
-            JOptionPane.showMessageDialog(frame, "Name cannot be blank", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(frame, "Name cannot be blank",
+                    "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
-
 
         try {
             date = LocalDate.parse(dateString);
         } catch (DateTimeException e) {
-            JOptionPane.showMessageDialog(frame, "Please enter the date as YYYY-MM-DD (e.g. 2026-12-05).", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(frame,
+                    "Please enter the date as YYYY-MM-DD (e.g. 2026-12-05).",
+                    "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
         deadlineList.add(new Deadline(name, date));
         deadlineList.sort();
+
         if (!deadlineList.save()) {
             JOptionPane.showMessageDialog(frame, "File could not be saved", "Error", JOptionPane.ERROR_MESSAGE);
         }
-        refresh();
 
+        refresh();
         nameField.setText("");
         dateField.setText("");
-
     }
 
+    private void deleteDeadline() {
+        int row = table.getSelectedRow();
+
+        if (row == -1) {
+            JOptionPane.showMessageDialog(frame, "Select a deadline to delete first");
+            return;
+        }
+
+        int modelRow = table.convertRowIndexToModel(row);
+        Deadline selected = deadlineList.getDeadlines().get(modelRow);
+        deadlineList.remove(selected);
+
+        if (!deadlineList.save()) {
+            JOptionPane.showMessageDialog(frame, "File could not be saved", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+
+        refresh();
+    }
 }
