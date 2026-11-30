@@ -102,4 +102,4 @@ A blank name shows `Name cannot be blank`, and clicking **Edit** or **Delete** w
 
 ## Demo
 
-Video walkthrough: [link coming soon]
+Video walkthrough: [https://www.youtube.com/watch?v=MhVW7AqOrDw]
