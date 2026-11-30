@@ -90,14 +90,6 @@ A blank name shows `Name cannot be blank`, and clicking **Edit** or **Delete** w
 
 - [x] Edit an existing deadline (built on the `edit-deadline` branch and merged into `main`)
 
-**Future (Version 2.0+)**
-
-- [ ] Mark a deadline as done
-- [ ] Add categories such as School, Visa, and ID
-- [ ] Filter deadlines by category
-- [ ] Track documents valid for N days from their issue date
-- [ ] Add recurring deadlines such as weekly homework
-- [ ] Export deadlines to an `.ics` file
 
 ## Demo
 
